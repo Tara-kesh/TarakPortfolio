@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <!-- Important: keep initial-scale=1 for consistent mobile UI & tap targets -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Portfolio | The Student Portfolio</title>
+
+  <!-- Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Telugu:wght@400;600;700&family=Poppins:wght@300;400;600;700;800&display=swap" rel="stylesheet"/>
+
+  <style>
+    /* Drawer desktop enhancements */
+.drawer {
+  max-width: 400px;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-left: 1px solid rgba(255,255,255,0.1);
+  box-shadow: -5px 0 20px rgba(0,0,0,0.35);
+}
+
+/* On large screens, dim background slightly when opened */
+.drawer-backdrop.show {
+  background: rgba(0,0,0,0.5);
+}
+
+/* Make drawer content scroll smoothly */
+.drawer-body {
+  overflow-y: auto;
+  scroll-behavior: smooth;
+}
+
+    /* Show settings button on all devices */
+.show-desktop {
+  display: inline-flex !important;
+}
+
+/* Fun subtle hover animation for the gear */
+.fa-spin-hover:hover {
+  animation: spin 1.2s linear infinite;
+}
+@keyframes spin {
+  100% { transform: rotate(360deg); }
+}
+
+    /* =========================
+   APPLE STYLE AI PROJECTS WINDOW
+   ========================= */
+.ai-window {
+  position: fixed;
+  inset: 0;
+  background: rgba(255,255,255,0.08);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 16px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  color: var(--text);
+  overflow-y: auto;
+  transform: translateY(-100%);
+  opacity: 0;
+  transition: transform 0.6s cubic-bezier(0.19,1,0.22,1), opacity 0.4s ease;
+  z-index: 999;
+  display: none;
+}
+
+.ai-window.show {
+  display: block;
+  transform: translateY(0);
+  opacity: 1;
+}
+
+.ai-window-header {
+  position: sticky;
+  top: 0;
+  background: rgba(0,0,0,0.65);
+  backdrop-filter: blur(12px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.15);
+  z-index: 2;
+}
+
+.ai-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ai-close {
+  background: transparent;
+  border: none;
+  color: var(--text);
+  font-size: 1.3rem;
+  cursor: pointer;
+  transition: transform 0.2s;
+}
+.ai-close:hover { transform: rotate(90deg); }
+
+.ai-window-content {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: slideFade 0.8s ease;
+}
+
+@keyframes slideFade {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.ai-project-item {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.ai-project-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+}
+
+.ai-project-item img {
+  width: 70px;
+  height: 70px;
+  border-radius: 10px;
+  object-fit: contain;
+}
+
+.ai-project-item h3 {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.ai-project-item p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+/* Mobile optimization */
+@media (max-width: 640px) {
+  .ai-project-item {
+    flex-direction: column;
+    text-align: center;
+  }
+  .ai-project-item img {
+    width: 100%;
+    max-width: 120px;
+  }
+}
+
+    /* ===========================
+       THEME (Dark default)
+       =========================== */
+       /* Show overlay on hover (for desktop) */
+
+    /* Hover overlay (works for desktop) */
+    @media (max-width: 640px) {
+  #user-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  #user-chip .badge {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+  }
+}
+
+.card:hover .overlay {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+/* Smooth overlay transition */
+.overlay {
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+    :root{
+      --primary:#e50914;
+
+      --bg:#141414;           /* page bg */
+      --bg-elev:#181818;      /* nav, bars */
+      --card:#1f1f1f;         /* cards */
+      --card-2:#222;          /* alt cards */
+      --border:#2b2b2b;
+      --overlay-weak:rgba(0,0,0,.55);
+      --overlay-strong:rgba(0,0,0,.9);
+
+      --text:#fff;
+      --muted:#a7a7a7;
+      --scrollbar:#333;
+
+      --hero-gradient:
+        linear-gradient(to top, #141414 0%, transparent 60%),
+        linear-gradient(to right, rgba(0,0,0,.8) 0%, transparent 50%);
+
+      --login-overlay-a: rgba(0,0,0,.55);
+      --login-overlay-b: rgba(0,0,0,.55);
+
+      --avatar-teal:#167e7e;
+      --avatar-purple:#7052a9;
+      --avatar-red:#bf4343;
+      --avatar-orange:#e87c03;
+
+      --shadow-lg:0 12px 30px rgba(0,0,0,.35);
+      --radius:12px;
+      --radius-sm:8px;
+
+      --font: "Poppins","Noto Sans Telugu",system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,"Noto Sans","Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol","Noto Color Emoji",sans-serif;
+    }
+    body.light{
+      --bg: #f6f6f6;
+      --bg-elev:#fff;
+      --card:#f2f2f3;
+      --card-2:#ececee;
+      --border:#e6e6ea;
+
+      --text:#101114;
+      --muted:#505258;
+      --scrollbar:#d1d4d9;
+
+      --overlay-weak:rgba(255,255,255,.6);
+      --overlay-strong:rgba(255,255,255,.97);
+
+      --hero-gradient:
+        linear-gradient(to top, rgba(255,255,255,.96) 0%, rgba(255,255,255,.3) 60%),
+        linear-gradient(to right, rgba(255,255,255,.9) 0%, rgba(255,255,255,.2) 50%);
+      --login-overlay-a: rgba(255,255,255,.86);
+      --login-overlay-b: rgba(255,255,255,.86);
+    }
+
+    html{scroll-behavior:smooth}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{
+      background:var(--bg);
+      color:var(--text);
+      font-family:var(--font);
+      -webkit-font-smoothing:antialiased;
+      text-rendering:optimizeLegibility;
+      overflow-x:hidden;
+      transition:background .25s ease,color .25s ease;
+    }
+    .smooth{transition:background .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease,filter .25s ease,opacity .25s ease}
+
+    .hidden{display:none !important}
+    .fade-in{animation:fade .5s ease forwards}
+    @keyframes fade{from{opacity:0}to{opacity:1}}
+
+    /* ===========================
+       INTRO (unchanged)
+       =========================== */
+    #intro{
+      position:fixed; inset:0; background:#000; z-index:9999; display:flex; justify-content:center; align-items:center; pointer-events:none; perspective:1000px
+    }
+    .p-wrap{position:absolute;width:150px;height:250px;transform-style:preserve-3d;display:none;opacity:0}
+    .netflix-p{position:relative;width:100%;height:100%;transform-origin:center}
+    .stem{position:absolute;left:0;bottom:0;width:45px;height:100%;background:linear-gradient(to right,#b00612,#e50914 30%,#e50914 70%,#b00612);box-shadow:2px 0 15px rgba(0,0,0,.8);transform-origin:bottom center;transform:scaleY(0);z-index:2}
+    .bowl{position:absolute;top:0;left:40px;width:90px;height:130px;background:linear-gradient(135deg,#e50914 0%,#d10813 50%,#8f050e 100%);border-top-right-radius:100px;border-bottom-right-radius:100px;transform-origin:left center;transform:scaleX(0);z-index:1;box-shadow:inset 10px 0 20px rgba(0,0,0,.6)}
+    @keyframes growY{0%{transform:scaleY(0)}100%{transform:scaleY(1)}}
+    @keyframes growX{0%{transform:scaleX(0)}100%{transform:scaleX(1)}}
+    @keyframes zoomBye{0%{transform:scale(1);opacity:1}30%{transform:scale(1);opacity:1}100%{transform:scale(50);opacity:0}}
+    .bg-burst{position:absolute;inset:0;background:radial-gradient(circle, rgba(90,10,15,.6) 0%, rgba(0,0,0,1) 60%);opacity:0}
+    @keyframes burst{0%{opacity:0}20%{opacity:1}100%{opacity:0}}
+    @keyframes fadeIntro{to{opacity:0;display:none}}
+
+    /* ===========================
+       THEME SWITCH (slider)
+       =========================== */
+    .theme{
+      position:relative;width:56px;height:30px;flex:0 0 auto
+    }
+    .theme input{position:absolute;opacity:0;width:0;height:0}
+    .theme .slider{
+      position:absolute;inset:0;cursor:pointer;background:var(--border);border-radius:999px;box-shadow:inset 0 1px 2px rgba(0,0,0,.18)
+    }
+    .theme .slider:before{
+      content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .25s ease
+    }
+    .theme input:checked + .slider{background:var(--primary)}
+    .theme input:checked + .slider:before{transform:translateX(26px)}
+    .theme .slider:after{
+      content:"\f186";font-family:"Font Awesome 6 Free";font-weight:900;position:absolute;right:8px;top:6px;font-size:16px;color:#fff;opacity:.9
+    }
+    .theme input:checked + .slider:after{content:"\f185";transform:rotate(15deg)}
+
+    /* ===========================
+       LOGIN
+       =========================== */
+    #login{
+      min-height:100vh;
+      background:
+        linear-gradient(var(--login-overlay-a),var(--login-overlay-b)),
+        url("firstimagep.png")
+        center/cover no-repeat;
+      display:flex;flex-direction:column;align-items:center;padding-bottom:40px
+    }
+    .login-nav{
+      width:100%;padding:12px 4%;
+      display:flex;align-items:center;justify-content:space-between;
+      background:var(--bg-elev);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:30
+    }
+    .logo{color:var(--primary);font-size:clamp(1.4rem,2.2vw,2.1rem);font-weight:800;text-decoration:none;letter-spacing:1.5px}
+    .login-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .login-actions select{
+      height:40px;background:var(--bg);color:var(--text);padding:8px 12px;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-weight:600
+    }
+    .guest-btn{background:var(--avatar-orange);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font-weight:800}
+
+    .login-box{
+      width:min(92vw,460px);margin-top:22px;background:var(--overlay-strong);
+      border-radius:12px;box-shadow:var(--shadow-lg);
+      padding:36px 24px 28px;color:var(--text)
+    }
+    .input-group{position:relative;margin-bottom:16px}
+    .input{width:100%;background:var(--card);border:1px solid var(--border);color:var(--text);border-radius:8px;height:52px;padding:16px 16px 0;font-size:1rem;outline:none}
+    .float{position:absolute;left:16px;top:16px;color:var(--muted);transition:.2s;pointer-events:none;font-size:1rem}
+    .input:focus ~ .float, .input:not(:placeholder-shown) ~ .float{top:6px;font-size:.72rem}
+    .btn-main{width:100%;padding:14px;border:0;border-radius:8px;background:var(--primary);color:#fff;font-weight:800;margin-top:18px;cursor:pointer}
+    .login-foot{margin-top:16px;color:var(--muted);font-size:13px}
+
+    /* Mobile-only Guest button inside the form */
+    .guest-btn-mobile{
+      display:none;
+      width:100%;
+      margin-top:10px;
+      border:0;
+      border-radius:8px;
+      background:var(--avatar-orange);
+      color:#fff;
+      font-weight:800;
+      padding:12px 14px;
+      cursor:pointer;
+    }
+
+    /* =========================
+   PROFILES (NETFLIX STYLE)
+   ========================= */
+#profiles {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 80px 4% 40px;
+  gap: 20px;
+  position: relative;
+}
+
+.profile-toolbar {
+  position: absolute;
+  top: 12px;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  z-index: 5;
+}
+
+/* Grid Layout */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: clamp(1rem, 3vw, 2rem);
+  margin-top: 1rem;
+  width: min(700px, 90vw);
+  justify-items: center;
+}
+.avatar-img {
+  display: block;
+  margin: 0 auto;
+}
+
+/* Profile Card */
+.p-card {
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  position: relative;
+}
+.p-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.p-card:hover {
+  transform: scale(1.08);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.4));
+}
+
+/* Avatar image (Netflix style) */
+.avatar-img {
+  width: 100px;
+  height: 100px;
+  border-radius: 10%;
+  border: 3px solid transparent;
+  transition: border 0.3s ease, transform 0.3s ease;
+  object-fit: cover;
+  background: var(--card);
+}
+
+.p-card:hover .avatar-img {
+  border-color: var(--primary);
+  transform: scale(1.05);
+}
+
+/* Profile Name */
+.p-name {
+  font-size: 0.95rem;
+  margin-top: 8px;
+  color: var(--muted);
+  font-weight: 600;
+  text-transform: capitalize;
+}
+
+.p-card:hover .p-name {
+  color: var(--text);
+}
+
+/* Delete icon (admin mode) */
+.del {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  color: #fff;
+  background: var(--primary);
+  border-radius: 50%;
+  width: 22px;
+  height: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* Add Profile Card */
+.add-card {
+  background: var(--card);
+  border: 2px dashed var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  width: 100px;
+  height: 100px;
+  border-radius: 10%;
+  transition: all 0.3s ease;
+}
+
+.add-card:hover {
+  border-color: var(--primary);
+  transform: scale(1.08);
+}
+
+.add-card i {
+  font-size: 2rem;
+  color: var(--muted);
+}
+
+@media (max-width: 640px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.2rem;
+  }
+  .avatar-img {
+    width: 85px;
+    height: 85px;
+  }
+  .p-name {
+    font-size: 0.85rem;
+  }
+}
+
+    /* ===========================
+       DASHBOARD / NAV
+       =========================== */
+    #dash{opacity:0;transition:opacity .4s;padding-bottom:56px}
+    .nav{
+      position:fixed;top:0;left:0;width:100%;z-index:50;
+      display:flex;align-items:center;justify-content:space-between;
+      padding:12px 4%;
+      background:transparent;            /* Transparent by default */
+      border-bottom:1px solid transparent;
+      transition: background .35s ease, border .35s ease, box-shadow .35s ease;
+    }
+    /* Solid when scrolled or when mobile menu is active */
+    .nav.scrolled, .nav.active{
+      background:var(--bg-elev);
+      border-bottom:1px solid var(--border);
+    }
+
+    .nav-left{display:flex;align-items:center;gap:16px}
+    /* Legacy .hamburger (font icon) kept for login header only */
+    .hamburger{font-size:1.5rem;color:var(--text);cursor:pointer}
+    .nav-links{display:flex;gap:18px;list-style:none}
+    .nav-links a{text-decoration:none;color:#e5e5e5;font-size:.95rem}
+    body.light .nav-links a{color:#333}
+    .nav-links a:hover{color:var(--text)}
+    .nav-right{display:flex;align-items:center;gap:12px}
+    .badge{background:#e87c03;color:#fff;padding:3px 8px;border-radius:4px;font-size:.75rem;font-weight:800;margin-left:6px}
+
+    /* ===========================
+       HERO
+       =========================== */
+    .hero{
+      height:90vh;position:relative;background:url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80") center/cover no-repeat
+    }
+    .hero-overlay{position:absolute;inset:0;background:var(--hero-gradient)}
+    .hero-content{position:absolute;bottom:min(35%,240px);left:4%;max-width:680px;z-index:1}
+    .hero-title{font-size:clamp(2rem,6vw,4.5rem);font-weight:800;line-height:1.08;margin-bottom:.75rem;text-shadow:2px 2px 4px rgba(0,0,0,.25)}
+    body.light .hero-title{text-shadow:none}
+    .hero-desc{font-size:clamp(1rem,2.2vw,1.4rem);color:var(--muted);margin-bottom:1.2rem;line-height:1.5}
+    .btn-hero{padding:.6rem 1.2rem;border-radius:8px;border:1px solid var(--border);font-weight:800;display:inline-flex;gap:10px;align-items:center;cursor:pointer}
+    .btn-white{background:#fff;color:#111}
+    .btn-grey{background:rgba(109,109,110,.7);color:#fff}
+    body.light .btn-grey{background:#f1f1f2;color:#111}
+
+    /* ===========================
+       ROWS + CARDS
+       =========================== */
+    .section{padding:20px 0;margin-bottom:10px}
+    .row-head{padding-left:4%;margin-bottom:10px;font-size:clamp(1.1rem,2.2vw,1.4rem);font-weight:800}
+    .scroller{
+      display:grid;grid-auto-flow:column;grid-auto-columns:minmax(240px,1fr);
+      overflow-x:auto;gap:12px;padding:10px 4%
+    }
+    .scroller::-webkit-scrollbar{height:8px}
+    .scroller::-webkit-scrollbar-thumb{background:var(--scrollbar);border-radius:4px}
+    .card{min-width:240px;height:150px;background:var(--card);border:1px solid var(--border);border-radius:10px;position:relative;cursor:pointer;overflow:hidden;transition:transform .25s, box-shadow .25s}
+    .card:hover{transform:translateY(-3px) scale(1.02);box-shadow:0 8px 20px rgba(0,0,0,.25)}
+    /*.card img{width:100%;height:100%;object-fit:cover}*/
+    .card img {
+  width: 100%;
+  height: auto;
+  max-height: 150px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+    .overlay{position:absolute;inset:0;background:var(--overlay-strong);display:flex;flex-direction:column;justify-content:center;align-items:center;color:#e9e5e5;opacity:0;transition:opacity .25s;padding:10px;text-align:center}
+    .card:hover .overlay{opacity:1}
+    body.light .overlay{color:#111}
+
+    /* ===========================
+       EXPERIENCE
+       =========================== */
+    .xp{padding:20px 4%;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .xp-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--primary);border-radius:10px;padding:18px}
+    .xp-role{font-size:1.1rem;font-weight:800;margin-bottom:6px}
+    .xp-company{color:var(--muted);margin-bottom:10px;display:block;font-size:.95rem}
+    /* ===========================
+   AI PROJECTS SECTION
+   =========================== */
+/* ===========================
+   AI PROJECTS - HORIZONTAL SCROLLER (RESPONSIVE FIX)
+   =========================== */
+.ai-scroller {
+  display: flex;
+  overflow-x: auto;
+  gap: 14px;
+  padding: 10px 4%;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+}
+
+.ai-scroller::-webkit-scrollbar {
+  height: 6px;
+}
+
+.ai-scroller::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 3px;
+}
+
+.ai-card {
+  flex: 0 0 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+   text-decoration: none;
+  color: inherit;
+}
+
+.ai-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .2);
+}
+
+.ai-card img {
+  width: 100%;
+  height: auto;
+  max-height: 90px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.ai-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ai-card p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* 🔹 Mobile optimization — prevent overlap and adjust sizing */
+@media (max-width: 640px) {
+  .ai-scroller {
+    gap: 12px;
+    padding: 10px 6%;
+  }
+
+  .ai-card {
+    flex: 0 0 78%;
+    min-width: 78%;
+    padding: 12px;
+  }
+
+  .ai-card img {
+    max-height: 80px;
+  }
+
+  .ai-card h4 {
+    font-size: 0.95rem;
+  }
+
+  .ai-card p {
+    font-size: 0.8rem;
+  }
+}
+
+.ai-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0,0,0,.2);
+}
+
+.ai-card img {
+  width: 100%;
+  height: auto;
+  max-height: 130px;
+  object-fit: contain;
+  margin-bottom: 12px;
+}
+
+.ai-card h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.ai-card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+
+    /* ===========================
+       FOOTER
+       =========================== */
+    .footer{max-width:1100px;margin:60px auto 0;padding:0 4% 40px;color:var(--muted);font-size:13px}
+    .social{display:flex;gap:20px;flex-wrap:wrap;margin-bottom:20px}
+    .social i{font-size:1.4rem;color:var(--text);cursor:pointer}
+    .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:15px;margin-bottom:12px}
+    .f-link{color:var(--muted);text-decoration:none}
+    .f-link:hover{color:var(--text)}
+
+    /* ===========================
+       MOBILE NAV + SETTINGS  (UPDATED)
+       =========================== */
+    /* Animated hamburger button (for the dashboard nav) */
+    .hamburger-btn{
+      width:25px;height:20px;position:relative;cursor:pointer;display:none;z-index:60;
+    }
+    .hamburger-btn span{
+      position:absolute;left:0;width:100%;height:3px;background:var(--text);
+      border-radius:2px;transition:all .3s ease;
+    }
+    .hamburger-btn span:nth-child(1){top:0}
+    .hamburger-btn span:nth-child(2){top:8px}
+    .hamburger-btn span:nth-child(3){top:16px}
+    .hamburger-btn.active span:nth-child(1){transform:rotate(225deg);top:8px}
+    .hamburger-btn.active span:nth-child(2){opacity:0}
+    .hamburger-btn.active span:nth-child(3){transform:rotate(-225deg);top:8px}
+
+    /* Mobile menu: smooth slide open/close */
+    .nav-links.mobile{
+      position:absolute;left:0;right:0;top:58px;background:var(--bg-elev);
+      border-bottom:1px solid var(--border);padding:10px 4% 16px;
+      flex-direction:column;gap:10px;display:flex; /* always flex; visibility via height/opacity */
+      overflow:hidden;max-height:0;opacity:0;transition:max-height .35s ease, opacity .25s ease;
+    }
+    .nav-links.mobile.show{max-height:400px;opacity:1}
+    .nav-links.mobile li{list-style:none;text-align:center;padding:10px 0}
+    .nav-links.mobile li a{color:var(--text);text-decoration:none;font-weight:600;display:block}
+    .nav-links.mobile li a:hover{color:var(--primary)}
+
+    /* Settings drawer (mobile) */
+    .settings-toggle { display: inline-flex; }
+ /* button visible only on small */
+    .drawer-backdrop{
+      position:fixed;inset:0;background:rgba(0,0,0,.35);backdrop-filter:blur(1.5px);z-index:60;opacity:0;pointer-events:none;transition:opacity .25s
+    }
+    .drawer{
+      position:fixed;right:0;top:0;height:100dvh;width:min(92vw,360px);background:var(--bg-elev);
+      border-left:1px solid var(--border);z-index:61;transform:translateX(105%);transition:transform .25s;display:flex;flex-direction:column
+    }
+    .drawer.open{transform:translateX(0)}
+    .drawer-backdrop.show{opacity:1;pointer-events:auto}
+    .drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--border)}
+    .drawer-title{font-weight:800}
+    .drawer-body{padding:12px 16px;display:flex;flex-direction:column;gap:14px;overflow:auto}
+    .setting-card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px}
+    .setting-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 0}
+    .list{display:flex;flex-direction:column;gap:8px;margin-top:6px}
+    .list button{display:flex;align-items:center;gap:10px;justify-content:flex-start;width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);text-align:left}
+    .help-block{font-size:.95rem;color:var(--muted);line-height:1.5}
+    .logout-btn{background:transparent;border:1px solid var(--border);color:var(--primary);font-weight:800;padding:10px;border-radius:8px;cursor:pointer}
+
+    /* ===========================
+       RESPONSIVE
+       =========================== */
+    @media (max-width:1024px){.hero-content{bottom:22%;max-width:88vw}.scroller{grid-auto-columns:minmax(220px,1fr)}}
+    @media (max-width:860px){
+      .nav-links.desktop{display:none}
+      .hamburger-btn{display:block}
+      .nav-links.mobile{display:flex}
+      .settings-toggle{display:inline-flex}
+      .profile-toolbar{position:static;justify-content:center;margin-top:8px}
+    }
+    @media (max-width:640px){
+      .hero{height:78vh}
+      .hero-content{bottom:18%}
+      .login-box{padding:28px 18px 22px}
+      .scroller{grid-auto-columns:78vw}
+      .logo{font-size:1.3rem}
+      .hamburger{font-size:1.35rem}
+
+      /* Move guest button below sign-in for mobile:
+         - Hide guest button in header
+         - Show guest button inside form */
+      .login-actions .guest-btn{display:none}
+      .guest-btn-mobile{display:block}
+
+      @media (max-width: 640px) {
+  .ai-grid {
+    grid-template-columns: 1fr;
+  }
+  .ai-card img {
+    max-height: 100px;
+  }
+}
+
+    }
+    /* ===========================
+   ✅ FINAL AI PROJECTS SECTION (with gray-black scrollbar)
+   =========================== */
+#ai-projects {
+  background: var(--bg);
+  padding: 40px 0;
+  overflow: hidden;
+}
+
+#ai-projects .row-head {
+  padding-left: 4%;
+  font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+/* Horizontal scroll container */
+.ai-scroller {
+  display: flex;
+  overflow-x: auto;
+  gap: 16px;
+  padding: 10px 4%;
+  scroll-behavior: smooth;
+  scrollbar-width: thin; /* For Firefox */
+  scrollbar-color: #444 #1a1a1a; /* thumb and track colors */
+}
+
+/* Chrome, Edge, Safari scrollbar styling */
+.ai-scroller::-webkit-scrollbar {
+  height: 10px;
+}
+
+.ai-scroller::-webkit-scrollbar-track {
+  background: #1a1a1a;
+  border-radius: 6px;
+}
+
+.ai-scroller::-webkit-scrollbar-thumb {
+  background: linear-gradient(90deg, #111, #444); /* gray-black gradient */
+  border-radius: 6px;
+}
+
+.ai-scroller::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(90deg, #333, #777);
+}
+
+/* Card styles */
+.ai-card {
+  flex: 0 0 220px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 14px;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  text-decoration: none;
+  color: inherit;
+}
+
+.ai-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.ai-card img {
+  width: 100%;
+  height: auto;
+  max-height: 90px;
+  object-fit: contain;
+  margin-bottom: 10px;
+}
+
+.ai-card h4 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ai-card p {
+  color: var(--muted);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+/* Responsive — fix overlap on mobile */
+@media (max-width: 640px) {
+  .ai-scroller {
+    gap: 12px;
+    padding: 10px 6%;
+  }
+
+  .ai-card {
+    flex: 0 0 80%;
+    min-width: 80%;
+  }
+
+  .ai-card img {
+    max-height: 80px;
+  }
+
+  .ai-card h4 {
+    font-size: 0.95rem;
+  }
+
+  .ai-card p {
+    font-size: 0.8rem;
+  }
+}
+
+  </style>
+</head>
+<body class="smooth">
+  <audio id="portfolio-sound" src="portfolio.mp3" preload="auto"></audio>
+
+  <!-- =========================
+       INTRO
+       ========================= -->
+  <div id="intro">
+    <div class="bg-burst" id="burst" style="display:none"></div>
+    <div class="p-wrap" id="pwrap">
+      <div class="netflix-p">
+        <div class="stem"></div>
+        <div class="bowl"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       LOGIN
+       ========================= -->
+  <div id="login" class="hidden">
+    <nav class="login-nav">
+      <div class="nav-left" style="gap:10px">
+        <!-- fa-bars on left (non-functional on login, just keeps layout consistent) -->
+        <i class="fa-solid fa-bars hamburger" aria-hidden="true"></i>
+        <a href="#" class="logo">PORTFOLIO</a>
+      </div>
+
+      <div class="login-actions">
+        <select id="lang" aria-label="Select language">
+          <option value="en" selected>English (EN)</option>
+          <option value="te">తెలుగు (TE)</option>
+          <option value="hi">हिन्दी (HI)</option>
+          <option value="ta">தமிழ் (TA)</option>
+          <option value="kn">ಕನ್ನಡ (KN)</option>
+          <option value="ml">മലയാളം (ML)</option>
+        </select>
+
+        <!-- Theme switch -->
+        <label class="theme" title="Toggle theme">
+          <input type="checkbox" class="js-theme"/>
+          <span class="slider"></span>
+        </label>
+
+        <button class="guest-btn" onclick="enterGuest()">
+          <i class="fa-solid fa-user"></i>&nbsp;<span data-i18n="view_as_guest">View as Guest</span>
+        </button>
+      </div>
+    </nav>
+
+    <div class="login-box">
+      <h1 id="auth-title" style="margin-bottom:14px" data-i18n="sign_in_title">Sign In<h4 style="
+  font-family: 'Poppins', sans-serif;
+  color: #b3b3b3;
+  font-size: 18px;
+  font-weight: 300;
+  text-align: center;
+  letter-spacing: 0.4px;
+  margin: 15px 0;
+  ">
+  Please enter a dummy email and password to access the demo account or else view as guest.
+</h4>
+</h1>
+      <form id="auth">
+        <div class="input-group">
+          <input id="email" type="email" placeholder=" " class="input" required/>
+          <label class="float" data-i18n="label_email">Email</label>
+        </div>
+        <div class="input-group">
+          <input id="pass" type="password" placeholder=" " class="input" required/>
+          <label class="float" data-i18n="label_password">Password</label>
+        </div>
+
+        <button class="btn-main" id="auth-submit" data-i18n="sign_in_btn">Sign In</button>
+
+        <!-- Mobile-only Guest button (below Sign In) -->
+        <button type="button" class="guest-btn-mobile" onclick="enterGuest()">
+          <i class="fa-solid fa-user"></i>&nbsp;<span data-i18n="view_as_guest">View as Guest</span>
+        </button>
+
+        <p id="auth-err" style="color:#e87c03;margin-top:10px;font-size:13px;display:none"></p>
+      </form>
+
+      <div class="login-foot">
+        <span id="toggle-txt" data-i18n="new_to_portflix">New to Portfolio?</span>
+        <a style="color:var(--text);cursor:pointer;margin-left:6px" onclick="toggleAuth()" data-i18n="signup_now">Sign up now.</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       PROFILES
+       ========================= -->
+  <div id="profiles" class="hidden">
+    <div class="profile-toolbar">
+      <!-- Theme -->
+      <label class="theme" title="Toggle theme">
+        <input type="checkbox" class="js-theme"/>
+        <span class="slider"></span>
+      </label>
+      <!-- Settings button for mobile too (second location for profiles screen) -->
+      <button class="settings-toggle" onclick="openDrawer()" title="Settings" style="background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 10px;color:var(--text)">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </div>
+
+    <h1 style="font-weight:700;font-size:clamp(2rem,5vw,3.5rem);margin-bottom:10px" data-i18n="whos_watching">Who's Watching?</h1>
+    <div class="grid" id="profiles-grid"></div>
+
+    <button id="manage" onclick="toggleAdmin()" class="smooth" style="margin-top:26px;border:1px solid var(--border);background:var(--card);color:var(--muted);padding:10px 24px;border-radius:8px;letter-spacing:1.2px;font-weight:700" data-i18n="manage_profiles">MANAGE PROFILES</button>
+    <p id="admin-hint" class="hidden" style="color:#ff9d00;margin-top:10px" data-i18n="admin_mode_indicator">Admin Mode: Click profile to delete. Click '+' to add.</p>
+    <p id="admin-error" class="hidden msg-error" data-i18n="admin_denied_msg">Admin credentials are wrong. Access denied for profile management.</p>
+  </div>
+
+  <!-- =========================
+       DASHBOARD
+       ========================= -->
+  <div id="dash" class="hidden">
+    <nav class="nav" id="navbar">
+      <div class="nav-left">
+        <!-- UPDATED: Animated hamburger button -->
+        <div class="hamburger-btn" id="hamburgerBtn" onclick="toggleMenu()" aria-label="Open menu" role="button">
+          <span></span><span></span><span></span>
+        </div>
+
+        <a href="#home" class="logo" style="font-size:1.4rem">PORTFOLIO</a>
+        <ul class="nav-links desktop" id="links-desktop">
+          <li><a href="#home" data-i18n="nav_home">Home</a></li>
+          <li><a href="#projects" data-i18n="nav_projects">Projects</a></li>
+          <li><a href="#skills" data-i18n="nav_skills">Skills</a></li>
+          <li><a href="#experience" data-i18n="nav_experience">Experience</a></li>
+          <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="nav-right">
+        <span id="user-chip" style="font-size:.95rem"></span>
+
+        <!-- Theme -->
+        <label class="theme" title="Toggle theme">
+          <input type="checkbox" class="js-theme"/>
+          <span class="slider"></span>
+        </label>
+
+        <!-- Settings Button (now visible on all devices) -->
+<button class="settings-toggle show-desktop" onclick="openDrawer()" title="Settings" 
+  style="background:transparent;border:1px solid var(--border);border-radius:8px;
+         padding:8px 10px;color:var(--text);cursor:pointer">
+  <i class="fa-solid fa-gear fa-spin-hover"></i>
+</button>
+
+
+        <!-- Logout (always visible) -->
+        <i class="fas fa-sign-out-alt" onclick="logout()" style="cursor:pointer;color:var(--primary)" title="Sign Out"></i>
+      </div>
+
+      <!-- Mobile links -->
+      <ul class="nav-links mobile" id="links-mobile">
+        <li><a href="#home" onclick="toggleMenu()" data-i18n="nav_home">Home</a></li>
+        <li><a href="#projects" onclick="toggleMenu()" data-i18n="nav_projects">Projects</a></li>
+        <li><a href="#skills" onclick="toggleMenu()" data-i18n="nav_skills">Skills</a></li>
+        <li><a href="#experience" onclick="toggleMenu()" data-i18n="nav_experience">Experience</a></li>
+        <li><a href="#contact" onclick="toggleMenu()" data-i18n="nav_contact">Contact</a></li>
+      </ul>
+    </nav>
+
+    <header id="home" class="hero">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <h1 class="hero-title" data-i18n="hero_title_html">FULL STACK<br/>DEVELOPER</h1>
+        <p class="hero-desc" data-i18n="hero_desc_html">
+          Building robust and scalable web applications from concept to deployment.Building using Java,Python Specializing in
+          <b>Modern JavaScript Frameworks</b> and <b>Cloud Infrastructure</b>.
+        </p>
+        <div class="hero-actions" style="display:flex;gap:10px;flex-wrap:wrap">
+          <button class="btn-hero btn-white" onclick="window.open('https://www.linkedin.com/in/sadutarakesh/','_blank')">
+            <i class="fab fa-linkedin"></i> LinkedIn
+          </button>
+          <button class="btn-hero btn-grey" onclick="window.open('https://github.com/Tara-kesh','_blank')">
+            <i class="fab fa-github"></i> GitHub
+          </button>
+          <button class="btn-hero btn-grey" onclick="window.open('https://drive.google.com/file/d/1XqZSdyQjsna_q5ObS89GkfQZF5xbbveU/view?usp=drivesdk','_blank')">
+             <i class="fa-solid fa-file fa-bounce"></i>Resume
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <section id="projects" class="section" style="margin-top:-80px;position:relative;z-index:1">
+      <h3 class="row-head" data-i18n="projects_header">Recent Projects</h3>
+      <div class="scroller" id="row-projects"></div>
+    </section>
+
+    <section id="skills" class="section">
+      <h3 class="row-head" data-i18n="skills_header">Core Competencies</h3>
+      <div class="scroller" id="row-skills"></div>
+    </section>
+    <section id="ai-projects" class="section">
+  <h3 class="row-head">Different AI Portfolios</h3>
+  <div class="ai-scroller">
+    
+    <a href="https://tara-kesh.github.io/moneyhiest/moneyhiest.html" target="_blank" class="ai-card">
+      <img src="stranger.png" alt="AI Project">
+      <h4>Strangerthings Theme Portfolio</h4>
+      <p>A cinematic Money Heist-inspired web experience presenting an immersive heist interface with crew, plan, episodes, and gallery in bold red-and-black visuals.</p>
+    </a>
+
+    <a href="https://tara-kesh.github.io/hacker/hackerportfolio.html" target="_blank" class="ai-card">
+      <img src="hacker.png" alt="AI Project">
+      <h4>Hacker Portfolio</h4>
+      <p>A hacker-themed developer portfolio presented as a terminal interface, highlighting offensive security expertise, skills, and projects under the alias ‘Nexus’.</p>
+    </a>
+
+    <a href="https://tara-kesh.github.io/wizard/wizardportfolio.html" target="_blank" class="ai-card">
+      <img src="wizard.png" alt="AI Project">
+      <h4>Wizard Portfolio</h4>
+      <p>A themed full-stack developer portfolio styled like a fantasy/sci-fi interface, presenting skills, projects, and contact info under the persona of ‘The Web Wizard.</p>
+    </a>
+
+    <a href="https://tara-kesh.github.io/moneyhiest/moneyhiest.html" target="_blank" class="ai-card">
+      <img src="money.png" alt="AI Project">
+      <h4>Money Hiest portfolio</h4>
+      <p>A cinematic, interactive fan-style website inspired by Money Heist showcasing the crew, heist plan, episodes, and gallery in bold red-black visuals.</p>
+    </a>
+    <a href="https://tara-kesh.github.io/intro/portfoliointro.html" target="_blank" class="ai-card">
+      <img src="intro.png" alt="AI Project">
+      <h4>Dotted sleek intro</h4>
+      <p>A sleek, sci-fi style interface that displays a simulated system startup — ‘SYSTEM: UNIVERSE_RENDER_ENGINE_V9 // TARGET: TARAK’ followed by a welcoming ‘WELCOME HOME.’ message</p>
+    </a>
+    <a href="https://tara-kesh.github.io/jarvas/jarvas.html" target="_blank" class="ai-card">
+      <img src="jarvas.png" alt="AI Project">
+      <h4>AI JARVAS Intro</h4>
+      <p>A futuristic AI interface intro that simulates the startup of an intelligent system named JARVAS</p>
+    </a>
+  </div>
+</section>
+
+
+    <section id="experience" class="section">
+      <h3 class="row-head" data-i18n="experience_header">Professional History</h3>
+      <div class="xp" id="row-xp"></div>
+    </section>
+
+    <footer id="contact" class="footer">
+      <div class="social">
+        <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/sadutarakesh/" target="_blank">
+      <i class="fa-brands fa-linkedin"></i>
+      </a>
+
+      <!-- Discord -->
+      <a href="https://discord.com/channels/@tarak155" target="_blank">
+      <i class="fa-brands fa-discord"></i>
+      </a>
+
+      <!-- Message (for example, your contact page or mail link) -->
+      <a href="mailto:tarakeshtarak118@gmail.com" target="_blank">
+      <i class="fa-solid fa-message"></i>
+      </a>
+
+      <!-- GitHub -->
+      <a href="https://github.com/Tara-kesh" target="_blank">
+        <i class="fa-brands fa-github"></i>
+      </a>
+      </div>
+      <div class="cols">
+        <a class="f-link" href="#" data-i18n="footer_link_1">Project Portfolio Details</a>
+        <a class="f-link" href="#" data-i18n="footer_link_2">Code Repository</a>
+        <a class="f-link" href="#" data-i18n="footer_link_3">Security & Privacy</a>
+        <a class="f-link" href="mailto:tarakeshtarak118@gmail.com" data-i18n="footer_link_4">Contact Developer</a>
+        <a class="f-link" href="#" data-i18n="footer_link_5">License Information</a>
+        <a class="f-link" href="#" data-i18n="footer_link_6">© 2025-2026 Developer Portfolio</a>
+      </div>
+    </footer>
+  </div>
+
+  <!-- =========================
+       SETTINGS DRAWER (Mobile/All)
+       ========================= -->
+  <!-- =========================
+     SETTINGS DRAWER (Mobile/All)
+     ========================= -->
+<div class="drawer-backdrop" id="drawer-bg" onclick="closeDrawer()"></div>
+<aside class="drawer" id="drawer" aria-labelledby="drawerTitle" role="dialog" aria-modal="true">
+  <div class="drawer-head">
+    <div style="display:flex;align-items:center;gap:10px">
+      <i class="fa-solid fa-gear"></i>
+      <span class="drawer-title" id="drawerTitle">Settings</span>
+    </div>
+    <button onclick="closeDrawer()" title="Close" style="background:transparent;border:1px solid var(--border);padding:8px 10px;border-radius:8px;color:var(--text)">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+  </div>
+
+  <div class="drawer-body">
+    <!-- Theme -->
+    <div class="setting-card">
+      <div class="setting-row">
+        <div style="display:flex;gap:10px;align-items:center">
+          <i class="fa-solid fa-circle-half-stroke"></i><b>Theme</b>
+        </div>
+        <label class="theme" title="Toggle theme"><input type="checkbox" class="js-theme"/><span class="slider"></span></label>
+      </div>
+      <div class="help-block">Switch between Dark and Clean White Theme.</div>
+    </div>
+
+    <!-- ✅ Language Selector -->
+    <div class="setting-card">
+      <div class="setting-row">
+        <div style="display:flex;gap:10px;align-items:center">
+          <i class="fa-solid fa-language"></i><b>Language</b>
+        </div>
+        <select id="drawer-lang" style="padding:6px 10px;border-radius:8px;background:var(--card);color:var(--text);border:1px solid var(--border);font-weight:600">
+          <option value="en">English (EN)</option>
+          <option value="te">తెలుగు (TE)</option>
+          <option value="hi">हिन्दी (HI)</option>
+          <option value="ta">தமிழ் (TA)</option>
+          <option value="kn">ಕನ್ನಡ (KN)</option>
+          <option value="ml">മലയാളം (ML)</option>
+        </select>
+      </div>
+      <div class="help-block">Change the language instantly without restarting.</div>
+    </div>
+
+    <!-- User Switch -->
+    <div class="setting-card">
+      <div class="setting-row">
+        <div style="display:flex;gap:10px;align-items:center">
+          <i class="fa-solid fa-user-group"></i><b>Switch User</b>
+        </div>
+      </div>
+      <div id="drawer-users" class="list"></div>
+    </div>
+    <!-- My AI Projects -->
+<div class="setting-card">
+  <div class="setting-row">
+    <div style="display:flex;gap:10px;align-items:center">
+      <i class="fa-solid fa-robot"></i><b>My AI Portfolios</b>
+    </div>
+  </div>
+  <button style="width:100%;margin-top:8px;padding:10px;border-radius:8px;border:none;background:var(--primary);color:#fff;font-weight:700"
+    onclick="openAIWindow()">Open Prortfolio</button>
+</div>
+
+    <!-- Help -->
+    <div class="setting-card">
+      <div class="setting-row">
+        <div style="display:flex;gap:10px;align-items:center">
+          <i class="fa-solid fa-circle-question"></i><b>Help</b>
+        </div>
+      </div>
+      <div class="help-block">
+        • Tap <b>☰</b> to open navigation on mobile.<br/>
+        • Use <b>⚙️ Settings</b> to change theme, language, or user.<br/>
+        • Long-press cards to preview titles on touch devices.<br/>
+        • Profiles can be managed (add/delete) in <b>Manage Profiles</b>.
+      </div>
+    </div>
+
+    <!-- Logout -->
+    <button class="logout-btn" onclick="logout()"><i class="fa-solid fa-arrow-right-from-bracket"></i>&nbsp; Logout</button>
+  </div>
+</aside>
+<!-- =========================
+     AI PROJECTS POPUP WINDOW
+     ========================= -->
+<div id="aiWindow" class="ai-window">
+  <div class="ai-window-header">
+    <span class="ai-title"><i class="fa-solid fa-brain"></i> My AI Portfolios</span>
+    <button class="ai-close" onclick="closeAIWindow()"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+
+  <div class="ai-window-content">
+    <div class="ai-project-item">
+      <img src="stranger.png" alt="">
+      <div>
+        <h3>Smart Image Caption Generator</h3>
+        <p>Uses OpenAI Vision API to automatically describe uploaded images.</p>
+      </div>
+    </div>
+
+    <div class="ai-project-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/f/f1/CorelAI_Logo.svg" alt="">
+      <div>
+        <h3>Voice-to-Code Generator</h3>
+        <p>Transforms voice input into React components using NLP.</p>
+      </div>
+    </div>
+
+    <div class="ai-project-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/3/3b/AI_Brain_Icon.svg" alt="">
+      <div>
+        <h3>Personalized Music Recommender</h3>
+        <p>Suggests songs based on user mood and preferences.</p>
+      </div>
+    </div>
+
+    <div class="ai-project-item">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Artificial_Intelligence_Logo.svg" alt="">
+      <div>
+        <h3>AI Chat Assistant</h3>
+        <p>Custom GPT-based chatbot answering portfolio queries.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+  <script>
+    /* =========================
+       TRANSLATIONS (same keys)
+       ========================= */
+    const T={
+      en:{site_title:"Portfolio | The Student Portfolio",view_as_guest:"View as Guest",sign_in_title:"Sign In",label_email:"Email",label_password:"Password",sign_in_btn:"Sign In",new_to_portflix:"New to Portflix?",signup_now:"Sign up now.",user_exists:"User exists",invalid_credentials:"Invalid credentials",sign_up_title:"Sign Up",sign_up_btn:"Sign Up",already_have_account:"Already have account?",whos_watching:"Who's Watching?",manage_profiles:"MANAGE PROFILES",done:"DONE",admin_mode_indicator:"Admin Mode: Click profile to delete. Click '+' to add.",admin_denied_msg:"Admin credentials are wrong. Access denied for profile management.",cannot_delete_dev:"Cannot delete the main Developer profile.",add_profile_prompt:"Enter new profile name:",add_profile_name:"Add Profile",nav_home:"Home",nav_projects:"Projects",nav_skills:"Skills",nav_experience:"Experience",nav_contact:"Contact",hero_title_html:"FULL STACK<br>DEVELOPER",hero_desc_html:"Building robust and scalable web applications from concept to deployment.Building using Java,Python Specializing in <b>Modern JavaScript Frameworks</b> and <b>Cloud Infrastructure</b>.",projects_header:"Recent Projects",skills_header:"Core Competencies",experience_header:"Professional History",footer_link_1:"Project Portfolio Details",footer_link_2:"Code Repository",footer_link_3:"Security & Privacy",footer_link_4:"Contact Developer",footer_link_5:"License Information",footer_link_6:"© 2024-2025 Developer Portfolio",data_role_1:"BHARATH INSTITUTE OF HIGHER EDUCATION AND RESEARCH [BIHER]",data_company_1:"Btech-Computer Science and engineering",data_desc_1:"Completed my B.Tech with strong practical skills and hands-on project experience in software development.",data_role_2:"Full Stack Web Development",data_company_2:"MUZICFY - a music streaming platform",data_desc_2:"Developed Muzicfy, a music web app built using the MERN stack that allows users to play songs, log in, and chat in real time."},
+      te:{site_title:"పోర్ట్‌ఫోలియో | డెవలపర్ పోర్ట్‌ఫోలియో",view_as_guest:"అతిథిగా చూడండి",sign_in_title:"సైన్ ఇన్",label_email:"ఈమెయిల్",label_password:"పాస్వర్డ్",sign_in_btn:"సైన్ ఇన్",new_to_portflix:"పోర్ట్‌ఫ్లిక్స్‌కు కొత్తా?",signup_now:"ఇప్పుడు సైన్ అప్ చేయండి.",user_exists:"వాడుకరి ఇప్పటికే ఉన్నారు",invalid_credentials:"తప్పు క్రెడెన్షియల్స్",sign_up_title:"సైన్ అప్",sign_up_btn:"సైన్ అప్",already_have_account:"ఇప్పటికే అకౌంట్ ఉందా?",whos_watching:"ఎవరు చూస్తున్నారు?",manage_profiles:"ప్రొఫైల్స్ నిర్వహణ",done:"పూర్తయింది",admin_mode_indicator:"అడ్మిన్ మోడ్: ప్రొఫైల్‌పై క్లిక్ చేస్తే డిలీట్ అవుతుంది. '+' పై క్లిక్ చేసి కొత్తది జోడించండి.",admin_denied_msg:"అడ్మిన్ క్రెడెన్షియల్స్ తప్పుగా ఉన్నాయి. ప్రొఫైల్ నిర్వహణకు అనుమతి లేదు.",cannot_delete_dev:"ప్రధాన Developer ప్రొఫైల్‌ను డిలీట్ చేయలేరు.",add_profile_prompt:"క్రొత్త ప్రొఫైల్ పేరు టైప్ చేయండి:",add_profile_name:"ప్రొఫైల్ జోడించండి",nav_home:"హోమ్",nav_projects:"ప్రాజెక్టులు",nav_skills:"నెపుణ్యతలు",nav_experience:"అనుభవం",nav_contact:"సంప్రదించండి",hero_title_html:"ఫుల్ స్టాక్<br>డెవలపర్",hero_desc_html:"కాన్సెప్ట్ నుంచి డిప్లాయ్‌మెంట్ వరకు బలమైన, స్కేలబుల్ వెబ్ యాప్‌లను తయారు చేస్తాను. <b>మోడర్న్ జావాస్క్రిప్ట్ ఫ్రేమ్‌వర్క్స్</b> మరియు <b>క్లౌడ్ ఇన్‌ఫ్రాస్ట్రక్చర్</b>లో నైపుణ్యం.",projects_header:"తాజా ప్రాజెక్టులు",skills_header:"ప్రధాన నెపుణ్యతలు",experience_header:"వృత్తి చరిత్ర",footer_link_1:"ప్రాజెక్ట్ పోర్ట్‌ఫోలియో వివరాలు",footer_link_2:"కోడ్ రిపోజిటరీ",footer_link_3:"భద్రత & గోప్యత",footer_link_4:"డెవలపర్‌ను సంప్రదించండి",footer_link_5:"లైసెన్స్ సమాచారం",footer_link_6:"© 2024-2025 డెవలపర్ పోర్ట్‌ఫోలియో",data_role_1:"లీడ్ సాఫ్ట్‌వేర్ ఆర్కిటెక్ట్",data_company_1:"ఇన్నోవేటివ్ సొల్యూషన్స్ LLC",data_desc_1:"క్రాస్ ప్రాజెక్ట్స్‌లో మైక్రోసర్వీసెస్ ఆర్కిటెక్చర్‌ను డిజైన్ చేసి అమలు చేశాను.",data_role_2:"ఫుల్ స్టాక్ డెవలపర్",data_company_2:"డిజిటల్ ఏజెన్సీ Inc",data_desc_2:"MERN స్టాక్‌తో 10+ క్లయింట్ వెబ్‌సైట్లు డెవలప్ చేసి నిర్వహించాను."},
+      hi:{site_title:"पोर्टफोलियो | डेवलपर पोर्टफोलियो",view_as_guest:"अतिथि के रूप में देखें",sign_in_title:"साइन इन करें",label_email:"ईमेल",label_password:"पासवर्ड",sign_in_btn:"साइन इन करें",new_to_portflix:"Portflix पर नए हैं?",signup_now:"अभी साइन अप करें।",user_exists:"उपयोगकर्ता पहले से मौजूद है",invalid_credentials:"गलत प्रमाण-पत्र",sign_up_title:"साइन अप करें",sign_up_btn:"साइन अप करें",already_have_account:"क्या आपके पास पहले से खाता है?",whos_watching:"कौन देख रहा है?",manage_profiles:"प्रोफाइल प्रबंधित करें",done:"पूरा हुआ",admin_mode_indicator:"एडमिन मोड: प्रोफाइल हटाने के लिए क्लिक करें। नया जोड़ने के लिए '+' पर क्लिक करें।",admin_denied_msg:"एडमिन प्रमाण-पत्र गलत हैं। एक्सेस अस्वीकृत।",cannot_delete_dev:"मुख्य डेवलपर प्रोफाइल हटाया नहीं जा सकता।",add_profile_prompt:"नई प्रोफाइल का नाम दर्ज करें:",add_profile_name:"प्रोफाइल जोड़ें",nav_home:"होम",nav_projects:"प्रोजेक्ट्स",nav_skills:"कौशल",nav_experience:"अनुभव",nav_contact:"संपर्क करें",hero_title_html:"फुल स्टैक<br>डेवलपर",hero_desc_html:"कंसेप्ट से लेकर डिप्लॉयमेंट तक मजबूत और स्केलेबल वेब एप्लिकेशन बनाना। <b>आधुनिक जावास्क्रिप्ट फ्रेमवर्क</b> और <b>क्लाउड इन्फ्रास्ट्रक्चर</b> में विशेषज्ञता।",projects_header:"हाल के प्रोजेक्ट्स",skills_header:"मुख्य कौशल",experience_header:"व्यावसायिक अनुभव",footer_link_1:"प्रोजेक्ट पोर्टफोलियो विवरण",footer_link_2:"कोड रिपॉजिटरी",footer_link_3:"सुरक्षा और गोपनीयता",footer_link_4:"डेवलपर से संपर्क करें",footer_link_5:"लाइसेंस जानकारी",footer_link_6:"© 2024-2025 डेवलपर पोर्टफोलियो",data_role_1:"लीड सॉफ्टवेयर आर्किटेक्ट",data_company_1:"इनोवेटिव सॉल्यूशंस LLC",data_desc_1:"कई प्रोजेक्ट्स में माइक्रोसर्विस आर्किटेक्चर डिज़ाइन और लागू किया।",data_role_2:"फुल स्टैक डेवलपर",data_company_2:"डिजिटल एजेंसी Inc",data_desc_2:"MERN स्टैक का उपयोग करके 10+ क्लाइंट वेबसाइटें विकसित और बनाए रखीं।"},
+      ta:{site_title:"போர்ட்ஃபோலியோ | டெவலப்பர் போர்ட்ஃபோலியோ",view_as_guest:"விருந்தினராக பார்க்க",sign_in_title:"உள்நுழை",label_email:"மின்னஞ்சல்",label_password:"கடவுச்சொல்",sign_in_btn:"உள்நுழை",new_to_portflix:"Portflix-இல் புதிதா?",signup_now:"இப்போது பதிவு செய்யவும்.",user_exists:"பயனர் ஏற்கனவே உள்ளது",invalid_credentials:"தவறான சான்றுகள்",sign_up_title:"பதிவு செய்யவும்",sign_up_btn:"பதிவு செய்யவும்",already_have_account:"ஏற்கனவே கணக்கு உள்ளதா?",whos_watching:"யார் பார்க்கிறார்கள்?",manage_profiles:"சுயவிவரங்களை நிர்வகி",done:"முடிந்தது",admin_mode_indicator:"நிர்வாகி நிலை: சுயவிவரத்தை நீக்க கிளிக் செய்க. '+' அழுத்தி புதியதைச் சேர்க்கவும்.",admin_denied_msg:"நிர்வாகி சான்றுகள் தவறானவை. அணுகல் மறுக்கப்பட்டது.",cannot_delete_dev:"முக்கிய டெவலப்பர் சுயவிவரத்தை நீக்க முடியாது.",add_profile_prompt:"புதிய சுயவிவரப் பெயரை உள்ளிடுக:",add_profile_name:"சுயவிவரம் சேர்க்கவும்",nav_home:"முகப்பு",nav_projects:"திட்டங்கள்",nav_skills:"திறன்கள்",nav_experience:"அனுபவம்",nav_contact:"தொடர்பு கொள்ள",hero_title_html:"பூரண ஸ்டாக்<br>டெவலப்பர்",hero_desc_html:"கான்செப்ட் முதல் டெப்ளாய்மெண்ட் வரை வலுவான மற்றும் அளவிடக்கூடிய வலை பயன்பாடுகளை உருவாக்குதல். <b>மாடர்ன் ஜாவாஸ்கிரிப்‍ட் ஃப்ரேம்வொர்க்கள்</b> மற்றும் <b>மேக அடிப்படை அமைப்பு</b> சிறப்பு.",projects_header:"சமீபத்திய திட்டங்கள்",skills_header:"முக்கிய திறன்கள்",experience_header:"தொழில்முறை அனுபவம்",footer_link_1:"திட்ட போர்ட்ஃபோலியோ விவரங்கள்",footer_link_2:"கோடு சேமிப்பு",footer_link_3:"பாதுகாப்பு மற்றும் தனியுரிமை",footer_link_4:"டெவலப்பரை தொடர்பு கொள்ளவும்",footer_link_5:"உரிமம் தகவல்",footer_link_6:"© 2024-2025 டெவலப்பர் போர்ட்ஃபோலியோ",data_role_1:"மூத்த மென்பொருள் வடிவமைப்பாளர்",data_company_1:"இனோவேட்டிவ் சால்யூஷன்ஸ் LLC",data_desc_1:"பல திட்டங்களில் மைக்ரோசர்வீஸ் கட்டமைப்பை வடிவமைத்து நடைமுறைப்படுத்தினார்.",data_role_2:"பூரண ஸ்டாக் டெவலப்பர்",data_company_2:"டிஜிட்டல் ஏஜென்சி Inc",data_desc_2:"MERN ஸ்டாக் பயன்படுத்தி 10+ வாடிக்கையாளர் தளங்களை உருவாக்கி பராமரித்தேன்."},
+      kn:{site_title:"ಪೋರ್ಟ್‌ಫೋಲಿಯೊ | ಡೆವಲಪರ್ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ",view_as_guest:"ಅತಿಥಿಯಾಗಿ ವೀಕ್ಷಿಸಿ",sign_in_title:"ಸೈನ್ ಇನ್",label_email:"ಇಮೇಲ್",label_password:"ಪಾಸ್‌ವರ್ಡ್",sign_in_btn:"ಸೈನ್ ಇನ್",new_to_portflix:"Portflix ಗೆ ಹೊಸಬರಾ?",signup_now:"ಈಗ ಸೈನ್ ಅಪ್ ಮಾಡಿ.",user_exists:"ಬಳಕೆದಾರ ಈಗಾಗಲೇ ಅಸ್ತಿತ್ವದಲ್ಲಿದ್ದಾರೆ",invalid_credentials:"ತಪ್ಪು ವಿವರಗಳು",sign_up_title:"ಸೈನ್ ಅಪ್",sign_up_btn:"ಸೈನ್ ಅಪ್",already_have_account:"ಈಗಾಗಲೇ ಖಾತೆ ಇದೆಯೆ?",whos_watching:"ಯಾರು ನೋಡುತ್ತಿದ್ದಾರೆ?",manage_profiles:"ಪ್ರೊಫೈಲ್‌ಗಳನ್ನು ನಿರ್ವಹಿಸಿ",done:"ಮುಗಿದಿದೆ",admin_mode_indicator:"ಅಡ್ಮಿನ್ ಮೋಡ್: ಪ್ರೊಫೈಲ್ ಅಳಿಸಲು ಕ್ಲಿಕ್ ಮಾಡಿ. ಹೊಸದನ್ನು ಸೇರಿಸಲು '+' ಕ್ಲಿಕ್ ಮಾಡಿ.",admin_denied_msg:"ಅಡ್ಮಿನ್ ವಿವರಗಳು ತಪ್ಪಾಗಿದೆ. ಪ್ರವೇಶ ನಿರಾಕರಿಸಲಾಗಿದೆ.",cannot_delete_dev:"ಮುಖ್ಯ ಡೆವಲಪರ್ ಪ್ರೊಫೈಲ್ ಅಳಿಸಲು ಸಾಧ್ಯವಿಲ್ಲ.",add_profile_prompt:"ಹೊಸ ಪ್ರೊಫೈಲ್ ಹೆಸರನ್ನು ನಮೂದಿಸಿ:",add_profile_name:"ಪ್ರೊಫೈಲ್ ಸೇರಿಸಿ",nav_home:"ಮುಖಪುಟ",nav_projects:"ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು",nav_skills:"ಕೌಶಲ್ಯಗಳು",nav_experience:"ಅನುಭವ",nav_contact:"ಸಂಪರ್ಕಿಸಿ",hero_title_html:"ಪೂರ್ಣ ಸ್ಟಾಕ್<br>ಡೆವಲಪರ್",hero_desc_html:"ಕಾನ್ಸೆಪ್ಟ್‌ನಿಂದ ಡಿಪ್ಲಾಯ್‌ಮೆಂಟ್‌ವರೆಗೆ ಶಕ್ತಿಶಾಲಿ ಮತ್ತು ಮಾಪನೀಯ ವೆಬ್ ಅಪ್ಲಿಕೇಶನ್‌ಗಳನ್ನು ನಿರ್ಮಿಸುತ್ತೇನೆ. <b>ಆಧುನಿಕ ಜಾವಾಸ್ಕ್ರಿಪ್ಟ್ ಫ್ರೇಮ್‌ವರ್ಕ್‌ಗಳು</b> ಮತ್ತು <b>ಕ್ಲೌಡ್ ಇನ್ಫ್ರಾಸ್ಟ್ರಕ್ಚರ್</b> ನಲ್ಲಿ ಪರಿಣತಿ.",projects_header:"ಇತ್ತೀಚಿನ ಪ್ರಾಜೆಕ್ಟ್‌ಗಳು",skills_header:"ಮುಖ್ಯ ಕೌಶಲ್ಯಗಳು",experience_header:"ವೃತ್ತಿ ಇತಿಹಾಸ",footer_link_1:"ಪ್ರಾಜೆಕ್ಟ್ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ ವಿವರಗಳು",footer_link_2:"ಕೋಡ್ ರೆಪೊಸಿಟರಿ",footer_link_3:"ಭದ್ರತೆ ಮತ್ತು ಗೌಪ್ಯತೆ",footer_link_4:"ಡೆವಲಪರ್ ಅನ್ನು ಸಂಪರ್ಕಿಸಿ",footer_link_5:"ಪರವಾನಗಿ ಮಾಹಿತಿ",footer_link_6:"© 2024-2025 ಡೆವಲಪರ್ ಪೋರ್ಟ್‌ಫೋಲಿಯೊ",data_role_1:"ಮುಖ್ಯ ಸಾಫ್ಟ್‌ವೇರ್ ಆರ್ಕಿಟೆಕ್ಟ್",data_company_1:"ಇನ್ನೋವೇಟಿವ್ ಸೊಲ್ಯೂಶನ್ಸ್ LLC",data_desc_1:"ಹಲವು ಪ್ರಾಜೆಕ್ಟ್‌ಗಳಲ್ಲಿ ಮೈಕ್ರೋಸರ್ವಿಸ್ ಆರ್ಕಿಟೆಕ್ಚರ್ ವಿನ್ಯಾಸಗೊಳಿಸಿ ಜಾರಿಗೆ ತಂದೆ.",data_role_2:"ಪೂರ್ಣ ಸ್ಟಾಕ್ ಡೆವಲಪರ್",data_company_2:"ಡಿಜಿಟಲ್ ಏಜೆನ್ಸಿ Inc",data_desc_2:"MERN ಸ್ಟಾಕ್ ಬಳಸಿ 10+ ಗ್ರಾಹಕ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಅಭಿವೃದ್ಧಿಪಡಿಸಿ ನಿರ್ವಹಿಸಿದೆ."},
+      ml:{site_title:"പോർട്ട്ഫോളിയോ | വിദ്യാർത്ഥിയുടെ പോർട്ട്ഫോളിയോ",view_as_guest:"അതിഥിയായി കാണുക",sign_in_title:"സൈൻ ഇൻ ചെയ്യുക",label_email:"ഇമെയിൽ",label_password:"പാസ്‌വേഡ്",sign_in_btn:"സൈൻ ഇൻ",new_to_portflix:"പോർട്ട്ഫ്ലിക്സിൽ പുതുതായി വന്നോ?",signup_now:"ഇപ്പോൾ സൈൻ അപ്പ് ചെയ്യൂ.",user_exists:"ഉപയോക്താവ് ഇതിനകം ഉണ്ട്",invalid_credentials:"തെറ്റായ ക്രെഡൻഷ്യലുകൾ",sign_up_title:"സൈൻ അപ്പ്",sign_up_btn:"സൈൻ അപ്പ്",already_have_account:"ഇതിനകം അക്കൗണ്ട് ഉണ്ടോ?",whos_watching:"ആരാണ് കാണുന്നത്?",manage_profiles:"പ്രൊഫൈലുകൾ നിയന്ത്രിക്കുക",done:"പൂർത്തിയായി",admin_mode_indicator:"അഡ്മിൻ മോഡ്: നീക്കം ചെയ്യാൻ പ്രൊഫൈൽ ക്ലിക്ക് ചെയ്യുക. ചേർക്കാൻ '+' ക്ലിക്ക് ചെയ്യുക.",admin_denied_msg:"അഡ്മിൻ വിവരങ്ങൾ തെറ്റാണ്. പ്രൊഫൈൽ മാനേജ്മെന്റിലേക്ക് പ്രവേശനം നിഷേധിച്ചു.",cannot_delete_dev:"പ്രധാന ഡെവലപ്പർ പ്രൊഫൈൽ നീക്കം ചെയ്യാൻ കഴിയില്ല.",add_profile_prompt:"പുതിയ പ്രൊഫൈൽ പേര് നൽകുക:",add_profile_name:"പ്രൊഫൈൽ ചേർക്കുക",nav_home:"ഹോം",nav_projects:"പ്രോജക്റ്റുകൾ",nav_skills:"കഴിവുകൾ",nav_experience:"അനുഭവം",nav_contact:"ബന്ധപ്പെടുക",hero_title_html:"ഫുൾ സ്റ്റാക്ക്<br>ഡെവലപ്പർ",hero_desc_html:"കോണ്സെപ്റ്റ് മുതൽ ഡിപ്ലോയ്മെന്റ് വരെ ശക്തമായ, സ്കെയിലബിൾ വെബ് ആപ്പുകൾ നിർമ്മിക്കുന്നു. ജാവ, പൈതൺ ഉപയോഗിച്ച് ആധുനിക <b>ജാവാസ്ക്രിപ്റ്റ് ഫ്രെയിംവർക്കുകളും</b> <b>ക്ലൗഡ് ഇൻഫ്രാസ്ട്രക്ചറും</b> ഉപയോഗിക്കുന്നു.",projects_header:"പുതിയ പ്രോജക്റ്റുകൾ",skills_header:"പ്രധാന കഴിവുകൾ",experience_header:"തൊഴിൽ അനുഭവം",footer_link_1:"പ്രോജക്റ്റ് പോർട്ട്ഫോളിയോ വിശദാംശങ്ങൾ",footer_link_2:"കോഡ് റിപോസിറ്ററി",footer_link_3:"സുരക്ഷയും സ്വകാര്യതയും",footer_link_4:"ഡെവലപ്പറെ ബന്ധപ്പെടുക",footer_link_5:"ലൈസൻസ് വിവരം",footer_link_6:"© 2024-2025 ഡെവലപ്പർ പോർട്ട്ഫോളിയോ",data_role_1:"ഭാരത് ഇൻസ്റ്റിറ്റ്യൂട്ട് ഓഫ് ഹൈയർ എജ്യുക്കേഷൻ ആൻഡ് റിസർച്ച് [BIHER]",data_company_1:"ബി.ടെക് - കമ്പ്യൂട്ടർ സയൻസ് ആൻഡ് എഞ്ചിനീയറിംഗ്",data_desc_1:"സോഫ്റ്റ്‌വെയർ ഡെവലപ്പ്മെന്റിൽ പ്രായോഗിക കഴിവുകളും പ്രോജക്റ്റ് പരിചയവുമുള്ള ബി.ടെക് പൂർത്തിയാക്കി.",data_role_2:"ഫുൾ സ്റ്റാക്ക് വെബ് ഡെവലപ്പ്മെന്റ്",data_company_2:"Muzicfy - ഒരു മ്യൂസിക് സ്ട്രീമിംഗ് പ്ലാറ്റ്ഫോം",data_desc_2:"MERN സ്റ്റാക്ക് ഉപയോഗിച്ച് വികസിപ്പിച്ച Muzicfy ഒരു മ്യൂസിക് ആപ്പാണ്, ഉപയോക്താക്കൾക്ക് പാട്ടുകൾ കേൾക്കാനും, ലോഗിൻ ചെയ്യാനും, ചാറ്റ് ചെയ്യാനും അനുവദിക്കുന്നു."}
+    };
+
+    function tHTML(key,lang){const s=(T[lang]?.[key]||T.en[key]||"");return key.includes("_html")?s.replace(/\*\*(.*?)\*\*/g,"<b>$1</b>"):s}
+
+    /* =========================
+       MOCK DB
+       ========================= */
+    class DB {
+  constructor() {
+    this.key = "portflix_users";
+    this.ADMIN_EMAIL = "tarakeshtarak118@gmail.com";
+    this.ADMIN_PASS = "155150";
+    this.init();
+  }
+
+  init() {
+    if (!localStorage.getItem(this.key)) {
+      const seed = { users: [] }; // ✅ Only store users
+      localStorage.setItem(this.key, JSON.stringify(seed));
+    }
+  }
+
+  get() {
+    return JSON.parse(localStorage.getItem(this.key));
+  }
+
+  set(d) {
+    localStorage.setItem(this.key, JSON.stringify(d));
+  }
+
+  // ✅ Only handle login/signup passwords
+  auth(email, pass, isSignup, lang) {
+    const db = this.get();
+    const exists = db.users.find(u => u.email === email);
+    const L = (typeof T !== "undefined" && T[lang]) ? T[lang] : { 
+      user_exists: "User already exists", 
+      invalid_credentials: "Invalid credentials" 
+    };
+
+    if (isSignup) {
+      if (exists) return { ok: false, msg: L.user_exists };
+      const user = {
+        email,
+        pass,
+        isAdmin: email === this.ADMIN_EMAIL,
+        profiles: [
+          { name: "Developer", style: "bg-teal" },
+          { name: "Admin", style: "bg-purple" },
+          { name: "Guest", style: "bg-red" }
+        ]
+      };
+      db.users.push(user);
+      this.set(db);
+      return { ok: true, user };
+    } else {
+      if (exists && exists.pass === pass) return { ok: true, user: exists };
+      return { ok: false, msg: L.invalid_credentials };
+    }
+  }
+
+  checkAdmin(email, pass) {
+    return email === this.ADMIN_EMAIL && pass === this.ADMIN_PASS;
+  }
+
+  addProfile(email, name) {
+    const db = this.get();
+    const u = db.users.find(x => x.email === email);
+    if (!u) return null;
+    const styles = ["bg-teal", "bg-purple", "bg-red", "bg-orange"];
+    const style = styles[Math.floor(Math.random() * styles.length)];
+    u.profiles.push({ name, style });
+    this.set(db);
+    return u;
+  }
+
+  delProfile(email, name, lang) {
+    const db = this.get();
+    const u = db.users.find(x => x.email === email);
+    const L = (typeof T !== "undefined" && T[lang]) ? T[lang] : { cannot_delete_dev: "Cannot delete developer profile" };
+    if (!u) return { ok: false, msg: "User not found" };
+    if (name === "Developer") return { ok: false, msg: L.cannot_delete_dev };
+    u.profiles = u.profiles.filter(p => p.name !== name);
+    this.set(db);
+    return { ok: true, user: u };
+  }
+}
+
+const db = new DB();
+
+// ✅ Static portfolio data (no localStorage)
+const PORTFOLIO = {
+  projects: [
+    { title: "Muzicfy", tech: "React, Nodejs,MongoDB,Typescript", img: "muzify.png", link: "https://muzicfy-cl.onrender.com/" },
+    { title: "Resume Generator", tech: " Html,Css,Javascript", img: "resume.png", link: "https://tara-kesh.github.io/CV_generator/resume.html" },
+    { title: "Animal detection using yolov5 Algorithm", tech: "Yolov5 Algorithm", img: "Animal.png", link: "https://github.com/Tara-kesh/yolo_project" },
+    { title: "Stranger Things", tech: "Web technologies", img: "stranger.png", link: "https://tara-kesh.github.io/moneyhiest/moneyhiest.html" },
+    { title: "Multi-Music Player", tech: "Web3.js, Tailwind css", img: "multimusicplayer.png", link: "https://tara-kesh.github.io/Muzicfy.go/MUSICPLAYER/" }
+  ],
+  skills: [
+    { title: "JavaScript", tech: "Advanced", img: "https://upload.wikimedia.org/wikipedia/commons/6/6a/JavaScript-logo.png" },
+    { title: "React/Next.js", tech: "Frontend Specialist", img: "https://upload.wikimedia.org/wikipedia/commons/a/a7/React-icon.svg" },
+    { title: "Node.js/Express", tech: "Backend/APIs", img: "https://upload.wikimedia.org/wikipedia/commons/d/d9/Node.js_logo.svg" },
+    { title: "PostgreSQL/MongoDB", tech: "Data/NoSQL", img: "https://1000logos.net/wp-content/uploads/2020/08/MongoDB-Logo.png" },
+    { title: "AWS/Docker", tech: "DevOps", img: "https://upload.wikimedia.org/wikipedia/commons/9/93/Amazon_Web_Services_Logo.svg" },
+    { title: "Oracle", tech: "Database", img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" },
+    { title: "Github", tech: "Deployment Tool", img: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" }
+  ],
+  experience: [
+    { role: "data_role_1", company: "data_company_1", dates: "2021 - 2025", desc: "data_desc_1" },
+    { role: "data_role_2", company: "data_company_2", dates: "2020 - 2023", desc: "data_desc_2" }
+  ]
+};
+
+    /* =========================
+       STATE + ELEMENTS
+       ========================= */
+    const S={user:null,isSignup:false,isAdmin:false,adminAuth:false};
+    const E={
+      intro:document.getElementById("intro"),
+      pwrap:document.getElementById("pwrap"),
+      burst:document.getElementById("burst"),
+      audio:document.getElementById("portfolio-sound"),
+
+      login:document.getElementById("login"),
+      lang:document.getElementById("lang"),
+      authForm:document.getElementById("auth"),
+      authTitle:document.getElementById("auth-title"),
+      authSubmit:document.getElementById("auth-submit"),
+      authErr:document.getElementById("auth-err"),
+      toggleTxt:document.getElementById("toggle-txt"),
+
+      profiles:document.getElementById("profiles"),
+      grid:document.getElementById("profiles-grid"),
+      manageBtn:document.getElementById("manage"),
+      adminHint:document.getElementById("admin-hint"),
+      adminError:document.getElementById("admin-error"),
+
+      dash:document.getElementById("dash"),
+      userChip:document.getElementById("user-chip"),
+
+      rowProjects:document.getElementById("row-projects"),
+      rowSkills:document.getElementById("row-skills"),
+      rowXp:document.getElementById("row-xp"),
+
+      linksMobile:document.getElementById("links-mobile"),
+      navbar:document.getElementById("navbar"),
+
+      drawer:document.getElementById("drawer"),
+      drawerBg:document.getElementById("drawer-bg"),
+      drawerUsers:document.getElementById("drawer-users"),
+
+      hamburgerBtn:document.getElementById("hamburgerBtn")
+    };
+
+    /* =========================
+       THEME
+       ========================= */
+    function applyTheme(mode){
+      document.body.classList.toggle("light",mode==="light");
+      document.querySelectorAll(".js-theme").forEach(cb=>cb.checked=(mode==="light"));
+      localStorage.setItem("theme_mode",mode);
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', mode==='light' ? '#ffffff' : '#141414');
+    }
+    function bindThemeSwitches(){
+      document.querySelectorAll(".js-theme").forEach(cb=>{
+        cb.onchange=(e)=>applyTheme(e.target.checked?"light":"dark");
+      });
+    }
+
+    /* =========================
+       LANGUAGE
+       ========================= */
+    function setLang(lang){
+      localStorage.setItem("lang",lang);
+      document.documentElement.lang=lang;
+      const L=T[lang]||T.en;
+      document.title=L.site_title;
+      document.querySelectorAll("[data-i18n]").forEach(el=>{
+        const key=el.getAttribute("data-i18n");
+        const val=tHTML(key,lang);
+        if(key.includes("_html")) el.innerHTML=val; else el.innerText=val;
+      });
+      // Re-hydrate experience cards with translated labels
+      if(!E.dash.classList.contains("hidden")) fillRows();
+      // Keep toggle label texts on login
+      if(!E.login.classList.contains("hidden")) syncAuthTexts();
+    }
+
+    /* =========================
+       INTRO LIFECYCLE
+       ========================= */
+    window.onload=()=>{
+      // theme
+      const savedTheme=localStorage.getItem("theme_mode")||"dark"; applyTheme(savedTheme); bindThemeSwitches();
+
+      // language
+      const savedLang=localStorage.getItem("lang")||"en"; if(E.lang){E.lang.value=savedLang;} setLang(savedLang);
+
+      // start hidden views
+      E.login.classList.add("hidden");E.profiles.classList.add("hidden");E.dash.classList.add("hidden");
+
+      if(E.audio){E.audio.volume=1.0;E.audio.play().catch(()=>{});}
+      E.burst.style.display="block"; E.pwrap.style.display="block"; E.pwrap.style.opacity=1;
+      const stem=E.pwrap.querySelector(".stem"), bowl=E.pwrap.querySelector(".bowl");
+      stem.style.animation="growY .6s cubic-bezier(0.19,1,0.22,1) forwards";
+      bowl.style.animation="growX .8s cubic-bezier(0.19,1,0.22,1) .2s forwards";
+
+      setTimeout(()=>{E.pwrap.style.animation="zoomBye 3s ease-out forwards";E.burst.style.animation="burst 3s ease-out forwards"},1000);
+      setTimeout(()=>{
+        E.intro.style.animation="fadeIntro .45s ease-out forwards";
+
+        const session=sessionStorage.getItem("portflix_user");
+        const guest=sessionStorage.getItem("guest_mode")==="true";
+        if(guest){enterSite("Guest",true)}
+        else if(session){S.user=JSON.parse(session); renderProfiles()}
+        else {E.login.classList.remove("hidden");E.login.classList.add("fade-in")}
+      },3800);
+    };
+
+    /* =========================
+       AUTH
+       ========================= */
+    function syncAuthTexts(){
+      const lang=localStorage.getItem("lang")||"en";const L=T[lang]||T.en;
+      E.authTitle.innerText=S.isSignup?L.sign_up_title:L.sign_in_title;
+      E.authSubmit.innerText=S.isSignup?L.sign_up_btn:L.sign_in_btn;
+      E.toggleTxt.innerText=S.isSignup?L.already_have_account:L.new_to_portflix;
+    }
+    function toggleAuth(){S.isSignup=!S.isSignup;syncAuthTexts()}
+    if(E.authForm){
+      E.authForm.addEventListener("submit",(ev)=>{
+        ev.preventDefault();
+        const email=document.getElementById("email").value.trim();
+        const pass=document.getElementById("pass").value.trim();
+        const lang=localStorage.getItem("lang")||"en";
+        const res=db.auth(email,pass,S.isSignup,lang);
+        if(res.ok){
+          S.user=res.user;
+          sessionStorage.setItem("portflix_user",JSON.stringify(res.user));
+          E.login.classList.add("hidden");
+          renderProfiles();
+        }else{
+          E.authErr.innerText=res.msg; E.authErr.style.display="block";
+        }
+      });
+    }
+    function logout(){
+      sessionStorage.removeItem("portflix_user");
+      sessionStorage.removeItem("guest_mode");
+      sessionStorage.removeItem("admin_auth");
+      location.reload();
+    }
+    function enterGuest(){sessionStorage.setItem("guest_mode","true");E.login.classList.add("hidden");enterSite("Guest",true)}
+
+    /* =========================
+       PROFILES
+       ========================= */
+    function renderProfiles() {
+  E.profiles.classList.remove("hidden");
+  E.profiles.classList.add("fade-in");
+
+  const list = S.user?.profiles || [];
+  const lang = localStorage.getItem("lang") || "en";
+  const L = T[lang] || T.en;
+
+  E.profiles.classList.toggle("admin-mode", S.isAdmin && S.adminAuth);
+  E.manageBtn.innerText = (S.isAdmin && S.adminAuth) ? L.done : L.manage_profiles;
+  E.adminHint.classList.toggle("hidden", !(S.isAdmin && S.adminAuth));
+  E.adminError.classList.add("hidden");
+
+  // ✅ Add real Netflix-style profile images
+  const avatars = [
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Alex&backgroundType=gradientLinear&backgroundColor=ff0000,8b0000&radius=50",
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Blaze&backgroundType=gradientLinear&backgroundColor=ff7f00,cc5500&radius=50",
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Nova&backgroundType=gradientLinear&backgroundColor=ffd000,ff8c00&radius=50",
+    "https://occ-0-3933-2186.1.nflxso.net/art/056b5/5a6a4b558e2fa4dd7c40b7f327d26a2c0de056b5.png"
+  ];
+
+  let html = list.map((p, i) => {
+  // Fixed admin image + random for others
+  const fixedAdminAvatar = "TarakIDsuite.jpg";
+  const randomAvatars = [
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Nova&backgroundType=gradientLinear&backgroundColor=ff4500,8b2500&radius=50",
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Rogue&backgroundType=gradientLinear&backgroundColor=00ced1,006d6d&radius=50",
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Blaze&backgroundType=gradientLinear&backgroundColor=ff7f00,cc5500&radius=50",
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Echo&backgroundType=gradientLinear&backgroundColor=1e90ff,0b3d91&radius=50",
+    "https://api.dicebear.com/7.x/adventurer/png?seed=Zara&backgroundType=gradientLinear&backgroundColor=ff1493,8b004b&radius=50"
+  ];
+
+  const avatar = (p.name === "Developer" || p.name === "Admin")
+    ? fixedAdminAvatar
+    : randomAvatars[Math.floor(Math.random() * randomAvatars.length)];
+
+  return `
+    <div class="p-card" onclick="profileClick('${p.name}', ${p.name === "Guest"})">
+      <img src="${avatar}" alt="${p.name}" class="avatar-img"/>
+      <span class="p-name">${p.name}</span>
+      ${(S.isAdmin && S.adminAuth && p.name !== "Developer") ?
+        `<div class="del" onclick="event.stopPropagation();delProfile('${p.name}')"><i class="fa-solid fa-xmark"></i></div>` : ""}
+    </div>
+  `;
+}).join("");
+
+
+  if (S.isAdmin && S.adminAuth) {
+    html += `
+      <div class="p-card add-card" onclick="addProfilePrompt()">
+        <i class="fa-solid fa-plus"></i>
+        <span class="p-name">${L.add_profile_name}</span>
+      </div>`;
+  }
+
+  E.grid.innerHTML = html;
+
+  fillDrawerUsers();
+  bindThemeSwitches();
+  applyTheme(localStorage.getItem("theme_mode") || "dark");
+}
+
+    function toggleAdmin(){
+      if(S.isAdmin && S.adminAuth){S.isAdmin=false;renderProfiles();return;}
+      if(!S.adminAuth){
+        const email=prompt("Enter Admin Email (example@gmail.com):");
+        const pass=prompt("Enter Admin Password (Example@155):");
+        if(db.checkAdmin(email,pass)){S.adminAuth=true;sessionStorage.setItem("admin_auth","true");S.isAdmin=true}
+        else {S.adminAuth=false;E.adminError.classList.remove("hidden")}
+      }else{S.isAdmin=true}
+      renderProfiles();
+    }
+
+    function addProfilePrompt(){
+      const lang=localStorage.getItem("lang")||"en"; const L=T[lang]||T.en;
+      const name=prompt(L.add_profile_prompt);
+      if(name && name.trim()){S.user=db.addProfile(S.user.email,name.trim());sessionStorage.setItem("portflix_user",JSON.stringify(S.user));renderProfiles()}
+    }
+    function delProfile(name){
+      const lang=localStorage.getItem("lang")||"en";
+      const res=db.delProfile(S.user.email,name,lang);
+      if(res.ok){S.user=res.user;sessionStorage.setItem("portflix_user",JSON.stringify(S.user));renderProfiles()}
+      else alert(res.msg);
+    }
+    function profileClick(name,isGuest){
+      if(S.isAdmin && S.adminAuth && name!=="Developer"){delProfile(name)}
+      else if(!S.isAdmin){enterSite(name,isGuest)}
+    }
+
+    /* =========================
+       ENTER SITE
+       ========================= */
+    function enterSite(profile,isGuest=false){
+      E.profiles.classList.add("hidden");
+      E.dash.classList.remove("hidden");E.dash.classList.add("fade-in");E.dash.style.opacity=1;
+
+      E.userChip.innerHTML = isGuest 
+  ? `<span>Guest</span> <span class="badge"></span>` 
+  : `<span>${profile}</span>`;
+
+      fillRows(PORTFOLIO);
+
+
+      // sync switches after view change
+      bindThemeSwitches(); applyTheme(localStorage.getItem("theme_mode")||"dark");
+    }
+
+    function fillRows(data = PORTFOLIO) {
+  const lang = localStorage.getItem("lang") || "en";
+  const L = T[lang] || T.en;
+
+  // Projects
+  E.rowProjects.innerHTML = data.projects
+    .map(
+      (p) => `
+    <div class="card" data-link="${p.link}">
+      <img src="${p.img}" alt="${p.title}" />
+      <div class="overlay">
+        <p style="font-size:1.05rem;font-weight:800">${p.title}</p>
+        <p style="font-size:.9rem;margin-top:5px">${p.tech}</p>
+      </div>
+    </div>
+  `
+    )
+    .join("");
+
+  // Skills
+  E.rowSkills.innerHTML = data.skills
+    .map(
+      (s) => `
+    <div class="card" data-link="">
+      <img src="${s.img}" alt="${s.title}" />
+      <div class="overlay">
+        <p style="font-size:1.05rem;font-weight:800">${s.title}</p>
+        <p style="font-size:.9rem;margin-top:5px">${s.tech}</p>
+      </div>
+    </div>
+  `
+    )
+    .join("");
+
+  // Experience
+  E.rowXp.innerHTML = data.experience
+    .map(
+      (e) => `
+    <div class="xp-card">
+      <h4 class="xp-role">${L[e.role]}</h4>
+      <span class="xp-company">${L[e.company]} | ${e.dates}</span>
+      <p>${L[e.desc]}</p>
+    </div>
+  `
+    )
+    .join("");
+
+  // Enable hover/tap on mobile
+  enableMobileHover();
+}
+  function enableMobileHover() {
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach((card) => {
+    const link = card.getAttribute("data-link");
+
+    // For both desktop & mobile: single click or tap opens project
+    card.addEventListener("click", function () {
+      if (link) window.open(link, "_blank");
+    });
+  });
+}
+
+    /* =========================
+       NAV + MOBILE MENU (UPDATED)
+       ========================= */
+    function toggleMenu(){
+      const menu = E.linksMobile;
+      const burger = E.hamburgerBtn;
+      const nav = E.navbar;
+
+      menu.classList.toggle("show");
+      burger?.classList.toggle("active");
+
+      if(menu.classList.contains("show")){
+        menu.style.maxHeight = menu.scrollHeight + "px";
+        menu.style.opacity = "1";
+        nav.classList.add("active"); // make navbar visible when opened
+      }else{
+        menu.style.maxHeight = "0";
+        menu.style.opacity = "0";
+        // small delay for smooth transition back to transparent
+        setTimeout(()=>nav.classList.remove("active"),300);
+      }
+    }
+
+    // Auto-close on scroll & add navbar shadow + scrolled state
+    window.addEventListener("scroll",()=>{
+      if(window.scrollY>50){
+        E.navbar.classList.add("scrolled");
+        E.navbar.style.boxShadow="0 2px 10px rgba(0,0,0,.15)";
+      }else{
+        E.navbar.classList.remove("scrolled");
+        E.navbar.style.boxShadow="none";
+      }
+      if(E.linksMobile.classList.contains("show")){
+        E.linksMobile.classList.remove("show");
+        E.linksMobile.style.maxHeight="0";
+        E.linksMobile.style.opacity="0";
+        E.hamburgerBtn?.classList.remove("active");
+        // If user scrolled to top and menu closed, remove active if not scrolled
+        if(window.scrollY<=50){E.navbar.classList.remove("active")}
+      }
+    });
+
+    /* =========================
+       SETTINGS DRAWER
+       ========================= */
+    function openDrawer(){
+      E.drawer.classList.add("open");
+      E.drawerBg.classList.add("show");
+      // keep theme toggles synced
+      bindThemeSwitches();
+      applyTheme(localStorage.getItem("theme_mode")||"dark");
+      fillDrawerUsers();
+    }
+    function closeDrawer(){
+      E.drawer.classList.remove("open");
+      E.drawerBg.classList.remove("show");
+    }
+    function fillDrawerUsers(){
+      const list=S.user?.profiles||[];
+      E.drawerUsers.innerHTML=list.map(p=>`<button onclick="switchFromDrawer('${p.name}')"><i class="fa-solid fa-user"></i><span>${p.name}</span></button>`).join("");
+    }
+    function switchFromDrawer(name){
+      closeDrawer();
+      // If currently on profiles screen, clicking should enter site with that profile
+      if(E.profiles.classList.contains("hidden")){
+        // Already inside app → just update chip
+        E.userChip.innerHTML=name;
+      }else{
+        enterSite(name,false);
+      }
+    }
+
+    /* =========================
+       EVENTS
+       ========================= */
+    if(E.lang){E.lang.onchange=(e)=>setLang(e.target.value)}
+    // ✅ Language selector inside the settings drawer
+const drawerLang = document.getElementById("drawer-lang");
+if (drawerLang) {
+  const savedLang = localStorage.getItem("lang") || "en";
+  drawerLang.value = savedLang;
+
+  drawerLang.addEventListener("change", (e) => {
+    const newLang = e.target.value;
+    localStorage.setItem("lang", newLang);
+    setLang(newLang); // instantly apply translation
+  });
+}
+
+    // Prevent 300ms click delay on mobile
+    document.addEventListener("touchstart",()=>{}, {passive:true});
+    // =========================
+// AI Projects Window (Dynamic + Reusable)
+// =========================
+function openAIWindow() {
+  const win = document.getElementById("aiWindow");
+  const content = win.querySelector(".ai-window-content");
+  
+  // Clear previous content to avoid duplicates
+  content.innerHTML = "";
+
+  // Grab all projects from the main AI section dynamically
+  const projects = document.querySelectorAll("#ai-projects .ai-card");
+
+  if (projects.length === 0) {
+    content.innerHTML = "<p style='text-align:center;color:var(--muted);margin-top:20px'>No AI projects found.</p>";
+  } else {
+    projects.forEach(card => {
+      const img = card.querySelector("img")?.src || "";
+      const title = card.querySelector("h4")?.innerText || "Untitled Project";
+      const desc = card.querySelector("p")?.innerText || "";
+      const link = card.getAttribute("href") || "#";
+
+      const projectHTML = `
+        <div class="ai-project-item" onclick="window.open('${link}','_blank')">
+          <img src="${img}" alt="">
+          <div>
+            <h3>${title}</h3>
+            <p>${desc}</p>
+          </div>
+        </div>
+      `;
+      content.insertAdjacentHTML("beforeend", projectHTML);
+    });
+  }
+
+  // Now show the window
+  win.style.display = "block";
+  setTimeout(() => win.classList.add("show"), 10);
+  document.body.style.overflow = "hidden";
+}
+
+function closeAIWindow() {
+  const win = document.getElementById("aiWindow");
+  win.classList.remove("show");
+  document.body.style.overflow = "auto";
+  // Keep it reusable (not destroyed)
+  setTimeout(() => {
+    win.style.display = "none";
+  }, 500);
+}
+
+  </script>
+</body>
+</html>
